@@ -5,9 +5,10 @@ import warnings
 
 warnings.filterwarnings("ignore")
 
-# ===================== 配置你的模型路径 =====================
-# 改成你刚才放文件的文件夹路径
-MODEL_PATH = "D:/PythonProject/SOLO/chatbot_project/qwen_model"
+# ===================== 模型路径 =====================
+# 默认读取项目下的 qwen_model/，也可用环境变量 QWEN_MODEL_PATH 指定
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.getenv("QWEN_MODEL_PATH", os.path.join(BASE_DIR, "qwen_model"))
 
 print("🚀 加载 Qwen2.5-0.5B-Instruct (超强中文模型)...")
 

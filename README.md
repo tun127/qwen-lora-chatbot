@@ -33,14 +33,14 @@
 pip install -r requirements.txt
 ```
 
-1. 把 `Qwen2.5-0.5B-Instruct` 下载到项目下的 `qwen_model/` 目录
-2. 修改 `train_lora.py` 顶部的 `BASE_MODEL_PATH` 与 `LORA_SAVE_PATH`
-3. 开始训练：`python train_lora.py`
-4. 训练完成后，把 LoRA 权重与基座模型一起加载即可对话
+1. 把 `Qwen2.5-0.5B-Instruct` 放到项目下的 `qwen_model/` 目录（也可用环境变量 `QWEN_MODEL_PATH` 指向其他位置）
+2. 开始训练：`python train_lora.py`，权重默认输出到 `lora_output/`（可用 `LORA_SAVE_PATH` 覆盖）
+3. 训练完成后，把 LoRA 权重与基座模型一起加载即可对话
+4. 想先看底座模型的效果：`python chat_test.py`
 
 ## 说明
 
 - 仓库**不包含**基座模型和训练权重，`qwen_model/`、`lora_girlfriend/` 已在 `.gitignore` 中排除。
-- 脚本里的模型路径是绝对路径，直接运行前请改成你自己的目录。
+- 脚本按项目目录自动定位模型与数据，无需修改路径。
 - `human_style_data.json` 共 98 条问答，属小样本演示集，实际训练建议扩充到数百条以上。
 - 原始工程中的 `chat_lora.py` 为空文件，未收录。

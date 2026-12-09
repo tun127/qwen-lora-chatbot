@@ -1,4 +1,5 @@
 import json
+import os
 import torch
 from datasets import Dataset
 from transformers import (
@@ -10,10 +11,11 @@ from transformers import (
 )
 from peft import LoraConfig, get_peft_model
 
-# ===================== 固定路径 =====================
-BASE_MODEL_PATH = "D:/PythonProject/SOLO/chatbot_project/qwen_model"
-LORA_SAVE_PATH = "./lora_girlfriend"  # 新的温柔女友权重
-DATA_PATH = "human_style_data.json"
+# ===================== 路径配置 =====================
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_MODEL_PATH = os.getenv("QWEN_MODEL_PATH", os.path.join(BASE_DIR, "qwen_model"))
+LORA_SAVE_PATH = os.getenv("LORA_SAVE_PATH", os.path.join(BASE_DIR, "lora_output"))
+DATA_PATH = os.path.join(BASE_DIR, "human_style_data.json")
 MAX_SEQ_LEN = 384
 
 # 1. 加载数据

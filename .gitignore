@@ -1,7 +1,6 @@
 # 模型与权重（体积大，不入库）
 qwen_model/
-lora_girlfriend/
-lora_human_style/
+lora_output/
 *.safetensors
 *.bin
 *.pt
